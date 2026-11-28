@@ -1,0 +1,29 @@
+app-id: io.github.citybuilder25d
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk21
+command: citybuilder25d
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+modules:
+  - name: openjdk
+    buildsystem: simple
+    build-commands:
+      - /usr/lib/sdk/openjdk21/install.sh
+  - name: citybuilder25d
+    buildsystem: simple
+    build-commands:
+      - mkdir -p out /app/share/citybuilder25d /app/bin /app/share/applications
+      - /app/jre/bin/javac -encoding UTF-8 -d out src/com/citybuilder/*.java
+      - /app/jre/bin/jar cfe /app/share/citybuilder25d/CityBuilder25D.jar com.citybuilder.Main -C out .
+      - printf '#!/bin/sh\nexec /app/jre/bin/java -XX:+UseG1GC -jar /app/share/citybuilder25d/CityBuilder25D.jar "$@"\n' > /app/bin/citybuilder25d
+      - chmod +x /app/bin/citybuilder25d
+      - printf '[Desktop Entry]\nVersion=1.0\nType=Application\nName=CityBuilder 2.5D\nExec=citybuilder25d\nIcon=applications-games\nTerminal=false\nCategories=Game;StrategyGame;\n' > /app/share/applications/io.github.citybuilder25d.desktop
+    sources:
+      - type: dir
+        path: ..

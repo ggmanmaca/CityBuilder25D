@@ -1,0 +1,107 @@
+name: Build All Platforms
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build DEB
+        run: |
+          mkdir -p out pkg/DEBIAN pkg/usr/share/citybuilder25d pkg/usr/bin pkg/usr/share/applications
+          printf 'Package: citybuilder25d\nVersion: 0.0.4-alpha\nSection: games\nPriority: optional\nArchitecture: all\nDepends: default-jre | openjdk-21-jre, python3-gi, gir1.2-gtk-3.0\nMaintainer: CityBuilder Contributors\nDescription: 2.5D Isometric City Builder Strategy Game\n' > pkg/DEBIAN/control
+          javac -encoding UTF-8 -d out src/com/citybuilder/*.java
+          jar cfe pkg/usr/share/citybuilder25d/CityBuilder25D.jar com.citybuilder.Main -C out .
+          printf '[Desktop Entry]\nVersion=1.0\nType=Application\nName=CityBuilder 2.5D\nExec=citybuilder25d\nIcon=applications-games\nTerminal=false\nCategories=Game;StrategyGame;\n' > pkg/usr/share/applications/citybuilder25d.desktop
+          printf '#!/bin/sh\nexec java -XX:+UseG1GC -jar /usr/share/citybuilder25d/CityBuilder25D.jar "$@"\n' > pkg/usr/bin/citybuilder25d
+          chmod +x pkg/usr/bin/citybuilder25d
+          dpkg-deb --build pkg CityBuilder25D-Linux.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CityBuilder25D-DEB
+          path: CityBuilder25D-Linux.deb
+
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build Windows EXE
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out, dist_jar
+          javac -encoding UTF-8 -d out src/com/citybuilder/*.java
+          jar cfe dist_jar/CityBuilder25D.jar com.citybuilder.Main -C out .
+          jpackage --type app-image --input dist_jar --name CityBuilder25D --main-jar CityBuilder25D.jar --main-class com.citybuilder.Main --dest release_win
+          Compress-Archive -Path release_win/CityBuilder25D/* -DestinationPath CityBuilder25D-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CityBuilder25D-EXE
+          path: CityBuilder25D-Windows.zip
+
+  build-flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-23.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Flatpak
+        run: |
+          flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
+          flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CityBuilder25D-Flatpak
+          path: CityBuilder25D.flatpak
+
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: android-actions/setup-android@v3
+      - name: Build APK
+        run: |
+          mkdir -p android-apk/app/src/main/java/com/citybuilder
+          cp src/com/citybuilder/Version.java src/com/citybuilder/BuildingType.java src/com/citybuilder/Tile.java src/com/citybuilder/Building.java src/com/citybuilder/ResourceManager.java src/com/citybuilder/FloatingText.java src/com/citybuilder/WorldMap.java android-apk/app/src/main/java/com/citybuilder/
+          cd android-apk && gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../CityBuilder25D-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CityBuilder25D-Android-APK
+          path: CityBuilder25D-Android.apk
+
+  publish-release:
+    needs: [ build-deb, build-exe, build-flatpak, build-android-apk ]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            CityBuilder25D-Linux.deb
+            CityBuilder25D-Windows.zip
+            CityBuilder25D.flatpak
+            CityBuilder25D-Android.apk
