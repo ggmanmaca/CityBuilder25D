@@ -63,9 +63,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Flatpak
         run: |
-          flatpak remote-add --if-not-exists flathub https://flathub.org
-          flatpak install -y --noninteractive flathub org.freedesktop.Sdk.Extension.openjdk21//23.08
-          flatpak-builder --force-clean --install-deps-from=flathub --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
+          curl -L -o linux-flatpak/jdk21.tar.gz https://adoptium.net
+          flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
           flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
       - uses: actions/upload-artifact@v4
         with:
