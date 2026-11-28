@@ -64,7 +64,9 @@ jobs:
       - name: Build Flatpak
         run: |
           curl -L -o linux-flatpak/jdk21.tar.gz https://github.com
-          curl -sL -o linux-flatpak/jdk21.tar.gz "https://github.com" && flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
+          URL=$(curl -s https://github.com | grep browser_download_url | grep x64_linux_hotspot | grep tar.gz" | head -n 1 | cut -d "\"" -f 4)
+          curl -sL -o linux-flatpak/jdk21.tar.gz "$URL"
+          flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
           flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
       - uses: actions/upload-artifact@v4
         with:
