@@ -15,8 +15,8 @@ public enum BuildingType {
     MINE("Шахта", "Stone Mine", "Добывает камень (Стройка: 2с).", "Produces stone (Build: 2s).", 7, 80, 50, 10, 0, 2, new Color(110, 115, 125), "ДОБЫЧА", "RESOURCES", false),
     FARM("Ферма", "Farm", "Производит еду (Стройка: 5с).", "Produces food (Build: 5s).", 7, 45, 30, 5, 0, 5, new Color(218, 185, 70), "ДОБЫЧА", "RESOURCES", false),
     WINDMILL("Ветряк", "Windmill", "Удваивает еду (Стройка: 5с).", "Boosts food (Build: 5s).", 5, 110, 70, 40, 0, 5, new Color(225, 215, 195), "ДОБЫЧА", "RESOURCES", false),
-    OIL_PUMP("Нефтекачалка", "Oil Pumpjack", "ТОЛЬКО на земле. Нефть и золото (Стройка: 10с).", "Land ONLY. Oil & gold (Build: 10s).", 7, 200, 110, 90, 0, 10, new Color(65, 70, 80), "ДОБЫЧА", "RESOURCES", false),
-    OIL_RIG("Нефтевышка", "Offshore Oil Rig", "ТОЛЬКО на воде! Нефть и золото (Стройка: 10с).", "Water ONLY! Oil & gold (Build: 10s).", 7, 450, 220, 200, 0, 10, new Color(220, 110, 30), "ДОБЫЧА", "RESOURCES", true),
+    OIL_PUMP("Нефтекачалка", "Oil Pumpjack", "ТОЛЬКО на земле. Добывает нефть (Стройка: 10с).", "Land ONLY. Produces oil (Build: 10s).", 7, 200, 110, 90, 0, 10, new Color(65, 70, 80), "ДОБЫЧА", "RESOURCES", false),
+    OIL_RIG("Нефтевышка", "Offshore Oil Rig", "ТОЛЬКО на воде! Добывает нефть (Стройка: 10с).", "Water ONLY! Produces oil (Build: 10s).", 7, 450, 220, 200, 0, 10, new Color(220, 110, 30), "ДОБЫЧА", "RESOURCES", true),
     GOLD_MINE("Золотой рудник", "Gold Mine", "Добывает золото (Стройка: 10с).", "Mines gold (Build: 10s).", 7, 160, 90, 80, 0, 10, new Color(255, 200, 40), "ДОБЫЧА", "RESOURCES", false),
 
     WAREHOUSE("Склад", "Warehouse", "Лимит хранения +600 (Стройка: 2с).", "Storage +600 (Build: 2s).", 5, 70, 60, 30, 0, 2, new Color(160, 120, 80), "ПРОМЫШЛЕННОСТЬ", "INDUSTRY", false),

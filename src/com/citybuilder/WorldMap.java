@@ -74,7 +74,7 @@ public class WorldMap {
             if (b.onFire) { activeFires++; continue; }
             int lv = b.level;
             switch (b.type) {
-                case TOWN_HALL -> { g += 4.5 * lv; popCap += 15 * lv; }
+                case TOWN_HALL -> { g += (4.5 + (lv - 1)); popCap += 15 * lv; }
                 case HUT -> { popCap += 12 * lv; }
                 case TAVERN -> { happy += 6 * lv; }
                 case CLINIC -> { happy += 5 * lv; popCap += 6 * lv; }
@@ -82,22 +82,22 @@ public class WorldMap {
                 case FIRE_STATION -> { firePower += 12 * lv; happy += 3 * lv; }
                 case POLICE_STATION -> { happy += 8 * lv; }
                 case RESCUE_SERVICE -> { rescuePower += 15 * lv; happy += 5 * lv; }
-                case SAWMILL -> { w += 4.5 * lv; }
-                case MINE -> s += 4.0 * lv;
-                case OIL_PUMP -> { o += 2.8 * lv; g += 3.0 * lv; }
-                case OIL_RIG -> { o += 6.5 * lv; g += 12.0 * lv; }
-                case FARM -> f += 5.0 * lv;
-                case WINDMILL -> f += 7.5 * lv;
-                case GOLD_MINE -> g += 9.0 * lv;
-                case FACTORY -> { g += 15.0 * lv; o -= 1.0 * lv; }
+                case SAWMILL -> { w += (4.5 + (lv - 1)); }
+                case MINE -> s += (4.0 + (lv - 1));
+                case OIL_PUMP -> { o += (2.8 + (lv - 1)); }
+                case OIL_RIG -> { o += (6.5 + (lv - 1)); }
+                case FARM -> f += (5.0 + (lv - 1));
+                case WINDMILL -> f += (7.5 + (lv - 1));
+                case GOLD_MINE -> g += (9.0 + (lv - 1));
+                case FACTORY -> { g += (15.0 + (lv - 1)); o -= 1.0 * lv; }
                 case POWER_PLANT -> { mult += 0.12 * lv; o -= 1.2 * lv; }
                 case WAREHOUSE -> storage += 600 * lv;
-                case MARKET -> { f += 3.5 * lv; happy += 4 * lv; }
+                case MARKET -> { f += (3.5 + (lv - 1)); happy += 4 * lv; }
                 case BARRACKS -> army += 15 * lv;
                 case ARCHERY -> army += 12 * lv;
                 case BLACKSMITH -> army += 18 * lv;
                 case WATCHTOWER -> army += 10 * lv;
-                case ACADEMY -> sci += 3.5 * lv;
+                case ACADEMY -> sci += (3.5 + (lv - 1));
                 case PARK -> happy += 7 * lv;
                 case FOUNDER_STATUE -> mult += 0.25;
                 case GRAND_LIBRARY -> sciMult += 0.50;
