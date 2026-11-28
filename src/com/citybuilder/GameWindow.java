@@ -46,7 +46,8 @@ public class GameWindow extends JFrame {
         ctrl.add(btnExp);
 
         for (int sp : new int[]{0, 1, 2, 5}) { JButton b = new JButton(sp == 0 ? "||" : sp + "x"); b.addActionListener(e -> speed = sp); ctrl.add(b); }
-        JPanel botTop=new JPanel(new BorderLayout()); botTop.setOpaque(false); botTop.add(lblStatus,BorderLayout.WEST); botTop.add(ctrl,BorderLayout.EAST); top.add(lblRes,BorderLayout.NORTH); top.add(botTop,BorderLayout.SOUTH);
+        JPanel botTop = new JPanel(new BorderLayout()); botTop.setOpaque(false); botTop.add(lblStatus, BorderLayout.WEST); botTop.add(ctrl, BorderLayout.EAST);
+        top.add(lblRes, BorderLayout.NORTH); top.add(botTop, BorderLayout.SOUTH);
         return top;
     }
 
