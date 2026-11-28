@@ -13,25 +13,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { java-version: '21', distribution: 'temurin' }
+        with: {java-version: '21', distribution: 'temurin'}
       - run: |
           mkdir -p out pkg/DEBIAN pkg/usr/share/citybuilder25d pkg/usr/bin pkg/usr/share/applications
           cp linux-deb/DEBIAN/control pkg/DEBIAN/
           javac -encoding UTF-8 -d out src/com/citybuilder/*.java
           jar cfe pkg/usr/share/citybuilder25d/CityBuilder25D.jar com.citybuilder.Main -C out .
-          printf '[Desktop Entry]\nVersion=1.0\nType=Application\nName=CityBuilder 2.5D\nExec=citybuilder25d\nIcon=applications-games\nTerminal=false\nCategories=Game;StrategyGame;\n' > pkg/usr/share/applications/citybuilder25d.desktop
+          printf '[Desktop Entry]\nVersion=1.0\nType=Application\nName=CityBuilder 2.5D\nExec=citybuilder25d\nIcon=applications-games\nTerminal=false\nStartupNotify=true\nCategories=Game;StrategyGame;\n' > pkg/usr/share/applications/citybuilder25d.desktop
           printf '#!/bin/sh\nexec java -XX:+UseG1GC -jar /usr/share/citybuilder25d/CityBuilder25D.jar "$@"\n' > pkg/usr/bin/citybuilder25d
           chmod +x pkg/usr/bin/citybuilder25d
           dpkg-deb --build pkg CityBuilder25D-Linux.deb
       - uses: actions/upload-artifact@v4
-        with: { name: CityBuilder25D-DEB, path: CityBuilder25D-Linux.deb }
+        with: {name: CityBuilder25D-DEB, path: CityBuilder25D-Linux.deb}
 
   build-exe:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { java-version: '21', distribution: 'temurin' }
+        with: {java-version: '21', distribution: 'temurin'}
       - shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path out, dist_jar
@@ -40,7 +40,7 @@ jobs:
           jpackage --type app-image --input dist_jar --name CityBuilder25D --main-jar CityBuilder25D.jar --main-class com.citybuilder.Main --dest release_win
           Compress-Archive -Path release_win/CityBuilder25D/* -DestinationPath CityBuilder25D-Windows.zip
       - uses: actions/upload-artifact@v4
-        with: { name: CityBuilder25D-EXE, path: CityBuilder25D-Windows.zip }
+        with: {name: CityBuilder25D-EXE, path: CityBuilder25D-Windows.zip}
 
   build-flatpak:
     runs-on: ubuntu-latest
@@ -50,21 +50,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { java-version: '21', distribution: 'temurin' }
+        with: {java-version: '21', distribution: 'temurin'}
       - run: |
           mkdir -p linux-flatpak/jdk21
           cp -rL "$JAVA_HOME"/* linux-flatpak/jdk21/
           flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
           flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
       - uses: actions/upload-artifact@v4
-        with: { name: CityBuilder25D-Flatpak, path: CityBuilder25D.flatpak }
+        with: {name: CityBuilder25D-Flatpak, path: CityBuilder25D.flatpak}
 
   build-android-apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { java-version: '17', distribution: 'temurin' }
+        with: {java-version: '17', distribution: 'temurin'}
       - uses: android-actions/setup-android@v3
       - run: |
           mkdir -p android-apk/app/src/main/java/com/citybuilder
@@ -73,7 +73,7 @@ jobs:
           cd android-apk && gradle assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../CityBuilder25D-Android.apk
       - uses: actions/upload-artifact@v4
-        with: { name: CityBuilder25D-Android-APK, path: CityBuilder25D-Android.apk }
+        with: {name: CityBuilder25D-Android-APK, path: CityBuilder25D-Android.apk}
 
   publish-release:
     needs: [ build-deb, build-exe, build-flatpak, build-android-apk ]
@@ -81,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        with: { merge-multiple: true }
+        with: {merge-multiple: true}
       - uses: softprops/action-gh-release@v2
         with:
           files: |
