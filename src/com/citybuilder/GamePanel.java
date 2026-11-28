@@ -158,5 +158,15 @@ public class GamePanel extends JPanel {
         int w = g2.getFontMetrics().stringWidth(txt) + 12, x = (int)p.x - w/2;
         g2.setColor(new Color(18,22,30,215)); g2.fillRoundRect(x, y-18, w, 18, 8, 8);
         g2.setColor(Color.WHITE); g2.drawString(txt, x+6, y-5);
+            ResourceManager r = world.res;
+        String s1 = Lang.isEn
+            ? String.format("Gold: %.0f (+%.1f/2s) | Wood: %.0f (+%.1f) | Stone: %.0f (+%.1f) | Food: %.0f (%+.1f) | Oil: %.0f (%+.1f) | Pop: %d/%d | Left: %d", r.gold, r.goldRate*2, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens)
+            : String.format("Золото: %.0f (+%.1f/2с) | Дерево: %.0f (+%.1f) | Камень: %.0f (+%.1f) | Еда: %.0f (%+.1f) | Нефть: %.0f (%+.1f) | Жители: %d/%d | Улетели: %d", r.gold, r.goldRate*2, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens);
+        String s2 = String.format("[%s | %02d.%02d.%04d]  %s", Version.CURRENT, world.day, world.month, world.year, world.lastEventMessage);
+        g2.setColor(new Color(20, 26, 36, 225)); g2.fillRect(10, 10, 920, 28);
+        g2.setColor(new Color(28, 36, 48, 225)); g2.fillRect(10, 38, 920, 24);
+        g2.setColor(new Color(70, 85, 110)); g2.drawRect(10, 10, 920, 28); g2.drawRect(10, 38, 920, 24);
+        g2.setFont(new Font("SansSerif", Font.BOLD, 13)); g2.setColor(Color.WHITE); g2.drawString(s1, 18, 29);
+        g2.setFont(new Font("SansSerif", Font.PLAIN, 12)); g2.setColor(new Color(255, 220, 110)); g2.drawString(s2, 18, 54);
     }
 }
