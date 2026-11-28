@@ -25,32 +25,18 @@ public class GameWindow extends JFrame {
     }
 
     private JPanel createTop() {
-        JPanel top = new JPanel(new BorderLayout()); top.setBackground(new Color(28, 34, 44)); top.setBorder(new EmptyBorder(8, 12, 8, 12));
-        lblRes.setForeground(Color.WHITE); lblRes.setFont(new Font("SansSerif", Font.BOLD, 13));
+        JPanel top = new JPanel(new BorderLayout(0, 4)); top.setBackground(new Color(28, 34, 44)); top.setBorder(new EmptyBorder(8, 12, 8, 12));
+        lblRes.setForeground(Color.WHITE); lblRes.setFont(new Font("SansSerif", Font.BOLD, 14));
         lblStatus.setForeground(new Color(255, 220, 110));
         JPanel ctrl = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); ctrl.setOpaque(false);
-        JButton bA=new JButton("Достижения / Ach");bA.addActionListener(e->{String m="";for(var x:world.achievements.list)m+=(x.unlocked?"[OK] ":"[ ] ")+x.getName()+" (+"+x.rewardGold+"g)\n";JOptionPane.showMessageDialog(this,m);});ctrl.add(bA);
-        JButton bL=new JButton("Обновления / Log");bL.addActionListener(e->{JOptionPane.showMessageDialog(this,new JScrollPane(new JTextArea(AchievementsAndLog.getChangelogText(),16,45)));});ctrl.add(bL);
-        JButton btnLang = new JButton("RU / EN");
-        btnLang.setBackground(new Color(65, 95, 145)); btnLang.setForeground(Color.WHITE); btnLang.setFocusPainted(false);
-        btnLang.addActionListener(e -> {
-            Lang.isEn = !Lang.isEn;
-            btnExp.setText(Lang.t("Расширить город (", "Expand city (") + world.expansionCost + Lang.t(" з.)", "g)"));
-            rebuildBottom(); refreshInspector(); updateTop(); gamePanel.repaint();
-        });
-        ctrl.add(btnLang);
-
-        btnExp = new JButton(Lang.t("Расширить город (", "Expand city (") + world.expansionCost + Lang.t(" з.)", "g)"));
-        btnExp.setBackground(new Color(46, 139, 87)); btnExp.setForeground(Color.WHITE); btnExp.setFocusPainted(false);
-        btnExp.addActionListener(e -> { world.expandTerritory(); btnExp.setText(Lang.t("Расширить город (", "Expand city (") + world.expansionCost + Lang.t(" з.)", "g)")); });
-        ctrl.add(btnExp);
-
-        for (int sp : new int[]{0, 1, 2, 5}) { JButton b = new JButton(sp == 0 ? "||" : sp + "x"); b.addActionListener(e -> speed = sp); ctrl.add(b); }
-        JPanel botTop = new JPanel(new BorderLayout()); botTop.setOpaque(false); botTop.add(lblStatus, BorderLayout.WEST); botTop.add(ctrl, BorderLayout.EAST);
-        top.add(lblRes, BorderLayout.NORTH); top.add(botTop, BorderLayout.SOUTH);
-        return top;
+        JButton bA = new JButton("Достижения / Ach"); bA.addActionListener(e -> { String m=""; for(var x:world.achievements.list) m+=(x.unlocked?"[OK] ":"[ ] ")+x.getName()+" (+"+x.rewardGold+"g)\n"; JOptionPane.showMessageDialog(this,m); }); ctrl.add(bA);
+        JButton bL = new JButton("Обновления / Log"); bL.addActionListener(e -> JOptionPane.showMessageDialog(this, new JScrollPane(new JTextArea(AchievementsAndLog.getChangelogText(),16,45)))); ctrl.add(bL);
+        JButton bLang = new JButton("RU / EN"); bLang.addActionListener(e -> { Lang.isEn = !Lang.isEn; rebuildBottom(); refreshInspector(); updateTop(); }); ctrl.add(bLang);
+        btnExp = new JButton("Расширить / Expand (" + world.expansionCost + ")"); btnExp.addActionListener(e -> { world.expandTerritory(); btnExp.setText("Расширить / Expand (" + world.expansionCost + ")"); }); ctrl.add(btnExp);
+        for (int sp : new int[]{0,1,2,5}) { JButton b = new JButton(sp==0?"||":sp+"x"); b.addActionListener(e -> speed=sp); ctrl.add(b); }
+        JPanel bot = new JPanel(new BorderLayout()); bot.setOpaque(false); bot.add(lblStatus, BorderLayout.WEST); bot.add(ctrl, BorderLayout.EAST);
+        top.add(lblRes, BorderLayout.NORTH); top.add(bot, BorderLayout.SOUTH); return top;
     }
-
     private void rebuildBottom() {
         bottomWrap.removeAll();
         JTabbedPane tabs = new JTabbedPane(); Map<String, JPanel> cats = new LinkedHashMap<>();
