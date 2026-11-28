@@ -82,7 +82,7 @@ public class WorldMap {
                 case FIRE_STATION -> { firePower += 12 * lv; happy += 3 * lv; }
                 case POLICE_STATION -> { happy += 8 * lv; }
                 case RESCUE_SERVICE -> { rescuePower += 15 * lv; happy += 5 * lv; }
-                case SAWMILL -> w += 4.5 * lv;
+                case SAWMILL -> { w += 4.5 * lv; }
                 case MINE -> s += 4.0 * lv;
                 case OIL_PUMP -> { o += 2.8 * lv; g += 3.0 * lv; }
                 case OIL_RIG -> { o += 6.5 * lv; g += 12.0 * lv; }
@@ -141,8 +141,8 @@ public class WorldMap {
         double hm = 0.5 + (happy / 100.0) * 0.7;
 
         res.goldRate = g * mult * hm;
-        res.woodRate = w * mult * hm;
-        res.stoneRate = s * mult * hm;
+        res.woodRate = Math.max(w * mult * hm, w);
+        res.stoneRate = Math.max(s * mult * hm, s);
         res.foodRate = f * mult;
         res.oilRate = o * mult;
         res.scienceRate = sci * sciMult * hm;
