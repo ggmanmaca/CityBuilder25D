@@ -98,16 +98,5 @@ public class GameWindow extends JFrame {
         inspector.revalidate(); inspector.repaint();
     }
 
-    private void updateTop() {
-        ResourceManager r = world.res;
-        if (Lang.isEn) {
-            lblRes.setText(String.format("Gold: %.0f (+%.1f) | Wood: %.0f (+%.1f) | Stone: %.0f (+%.1f) | Food: %.0f (%+.1f) | Oil: %.0f (%+.1f) | Pop: %d/%d | Left: %d | Left: %d",
-                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens));
-            lblStatus.setText(String.format("[%s | Date: %02d.%02d.%04d]  %s", Version.CURRENT, world.day, world.month, world.year, world.lastEventMessage));
-        } else {
-            lblRes.setText(String.format("Золото: %.0f (+%.1f) | Дерево: %.0f (+%.1f) | Камень: %.0f (+%.1f) | Еда: %.0f (%+.1f) | Нефть: %.0f (%+.1f) | Жители: %d/%d | Улетели: %d | Улетели: %d",
-                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens));
-            lblStatus.setText(String.format("[%s | Дата: %02d.%02d.%04d]  %s", Version.CURRENT, world.day, world.month, world.year, world.lastEventMessage));
-        }
-    }
+    private void updateTop() {}
 }
