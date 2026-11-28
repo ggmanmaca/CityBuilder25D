@@ -70,6 +70,8 @@ jobs:
           cp src/com/citybuilder/*.java android-apk/app/src/main/java/com/citybuilder/
           rm -f android-apk/app/src/main/java/com/citybuilder/GamePanel.java android-apk/app/src/main/java/com/citybuilder/GameWindow.java android-apk/app/src/main/java/com/citybuilder/Main.java android-apk/app/src/main/java/com/citybuilder/TrayHelper.java
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+                    mkdir -p android-apk/app/src/main/java/java/awt
+          printf "package java.awt;\npublic class Color {\n  public static final Color WHITE = new Color(255,255,255), RED = new Color(255,0,0), CYAN = new Color(0,255,255), ORANGE = new Color(255,165,0);\n  private final int r, g, b;\n  public Color(int r, int g, int b) { this.r=r; this.g=g; this.b=b; }\n  public int getRed() { return r; } public int getGreen() { return g; } public int getBlue() { return b; }\n}\n" > android-apk/app/src/main/java/java/awt/Color.java
           cd android-apk && gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../CityBuilder25D-Android.apk
       - uses: actions/upload-artifact@v4
