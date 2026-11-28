@@ -1,0 +1,2 @@
+#!/bin/sh
+exec java -XX:+UseG1GC -jar /usr/share/citybuilder25d/CityBuilder25D.jar "$@"

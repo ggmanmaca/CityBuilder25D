@@ -1,8 +1,0 @@
-Package: citybuilder25d
-Version: 0.0.6.1-alpha
-Section: games
-Priority: optional
-Architecture: all
-Depends: default-jre | openjdk-21-jre, python3-gi, gir1.2-gtk-3.0
-Maintainer: CityBuilder Contributors
-Description: 2.5D Isometric City Builder Strategy Game (v0.0.6 alpha [MAJOR])
