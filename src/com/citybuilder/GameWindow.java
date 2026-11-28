@@ -7,7 +7,7 @@ import java.util.*;
 public class GameWindow extends JFrame {
     private final WorldMap world = new WorldMap();
     private final GamePanel gamePanel;
-    private final JLabel lblRes = new JLabel(), lblStatus = new JLabel();
+    private final JLabel lblRes = new JLabel(" "); private final JLabel lblStatus = new JLabel(" ");
     private final JPanel inspector = new JPanel(), bottomWrap = new JPanel(new BorderLayout());
     private JButton btnExp;
     private int speed = 1;
