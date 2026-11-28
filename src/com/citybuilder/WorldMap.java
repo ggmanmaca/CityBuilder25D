@@ -67,14 +67,11 @@ public class WorldMap {
         f -= res.population * 0.18; happy = Math.max(10, Math.min(100, happy - fires * 8 - (res.food <= 0 ? 25 : 0)));
         res.goldRate = g * mult; res.woodRate = w * mult; res.stoneRate = s * mult; res.foodRate = f; res.oilRate = o * mult;
         res.maxPopulation = popCap; res.happiness = happy; res.storageLimit = cap;
-        secTimer += dt;
-        if (secTimer >= 1.0) {
-            secTimer -= 1.0; res.wood += res.woodRate; res.stone += res.stoneRate; res.food += res.foodRate; res.oil += res.oilRate;
-            if (res.food > 10 && happy >= 50 && res.population < res.maxPopulation && Math.random() < 0.15) res.population++;
-            else if ((res.food <= 0 || happy < 40 || fires > 0) && res.population > 1 && Math.random() < 0.15) { res.population--; departedCitizens++; }
-        }
-        goldTimer += dt; if (goldTimer >= 2.0) { goldTimer -= 2.0; res.gold += res.goldRate * 2.0; }
-        gemTimer += dt; if (gemTimer >= 180.0) { gemTimer -= 180.0; res.gems++; lastEventMessage = Lang.t("+1 Изумруд за 3 мин!", "+1 Gem (3m)!"); }
+        res.gold += res.goldRate * dt; res.wood += res.woodRate * dt; res.stone += res.stoneRate * dt;
+        res.food += res.foodRate * dt; res.oil += res.oilRate * dt;
+        if (res.food > 5 && happy >= 45 && res.population < res.maxPopulation && Math.random() < 0.08) res.population++;
+        else if ((res.food <= 0 || happy < 40 || fires > 0) && res.population > 1 && Math.random() < 0.04) { res.population--; departedCitizens++; }
+        gemTimer += dt; if (gemTimer >= 45.0) { gemTimer -= 45.0; res.gems++; lastEventMessage = Lang.t("+1 Изумруд!", "+1 Gem!"); }
         dayTimer += dt; if (dayTimer >= 1.5) { dayTimer -= 1.5; if (++day > 30) { day = 1; if (++month > 12) { month = 1; year++; }
             if (all.size() > 1 && Math.random() < 0.6) { Building t = all.get(new Random().nextInt(all.size())); if (t.type != BuildingType.TOWN_HALL && t.type != BuildingType.FIRE_STATION) { t.onFire = true; t.fireProgress = 15; } } } }
         for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) { Building b = tiles[x][y].building; if (b != null && b.onFire) { if (fireP > 0) { b.fireProgress -= fireP * dt; if (b.fireProgress <= 0) { b.onFire = false; achievements.unlock("FIRE_SAFE", this); } } else { b.fireProgress += 3.5 * dt; if (b.fireProgress >= 100) tiles[x][y].building = null; } } }
