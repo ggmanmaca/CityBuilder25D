@@ -1,0 +1,7 @@
+plugins { id("com.android.application") }
+android {
+  namespace = "com.citybuilder.android"
+  compileSdk = 34
+  defaultConfig { applicationId = "io.github.citybuilder25d"; minSdk = 24; targetSdk = 34; versionCode = 8; versionName = "0.0.6.8-alpha" }
+  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+}
