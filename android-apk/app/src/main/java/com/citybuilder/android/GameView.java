@@ -69,7 +69,7 @@ public class GameView extends View {
             else if (world.res.canAfford(bt.costGold, bt.costWood, bt.costStone, bt.costOil)) {
                 world.res.spend(bt.costGold, bt.costWood, bt.costStone, bt.costOil);
                 t.building = new Building(bt, t.gx, t.gy);
-                world.lastEventMessage = "Построено: " + bt.title;
+                world.lastEventMessage = "Построено: " + bt.getTitle();
             } else world.lastEventMessage = "Не хватает ресурсов!";
         }
         if (onStateChanged != null) onStateChanged.run(); invalidate();
@@ -123,7 +123,7 @@ public class GameView extends View {
         if (b.onFire) { pFill.setColor(Color.rgb(255, 70, 0)); c.drawCircle(p.x, p.y - h*zoom, 14*zoom, pFill); }
         if (zoom >= 0.65f) {
             pText.setColor(Color.WHITE);
-            c.drawText((b.onFire ? "[ПОЖАР!] " : "") + b.type.title + " [" + b.level + "]", p.x, p.y - (h + 10)*zoom, pText);
+            c.drawText((b.onFire ? "[ПОЖАР!] " : "") + b.type.getTitle() + " [" + b.level + "]", p.x, p.y - (h + 10)*zoom, pText);
         }
     }
 }

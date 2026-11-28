@@ -41,9 +41,9 @@ public class MainActivity extends Activity {
         for (BuildingType bt : BuildingType.values()) {
             if (bt == BuildingType.TOWN_HALL) continue;
             Button b = new Button(this);
-            b.setText(bt.title + (bt.waterOnly ? " [Вода]" : "") + "\n" + bt.costGold + "з " + bt.costWood + "д");
+            b.setText(bt.getTitle() + (bt.waterOnly ? " [Вода]" : "") + "\n" + bt.costGold + "з " + bt.costWood + "д");
             b.setTextSize(11f);
-            b.setOnClickListener(v -> { gameView.selectedToBuild = bt; txtAction.setText("Стройка: " + bt.title); btnAction.setVisibility(Button.GONE); });
+            b.setOnClickListener(v -> { gameView.selectedToBuild = bt; txtAction.setText("Стройка: " + bt.getTitle()); btnAction.setVisibility(Button.GONE); });
             buildRow.addView(b);
         }
         scroll.addView(buildRow);
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         if (t == null) { txtAction.setText(world.lastEventMessage); return; }
         if (t.building != null) {
             Building b = t.building;
-            txtAction.setText(b.type.title + " [Ур." + b.level + "/" + b.type.maxLevel + "]");
+            txtAction.setText(b.type.getTitle() + " [Ур." + b.level + "/" + b.type.maxLevel + "]");
             if (b.onFire) {
                 btnAction.setText("Потушить (-25з)"); btnAction.setVisibility(Button.VISIBLE);
                 btnAction.setOnClickListener(v -> { if (world.res.gold >= 25) { world.res.gold -= 25; b.onFire = false; b.fireProgress = 0; refreshActionBar(); } });

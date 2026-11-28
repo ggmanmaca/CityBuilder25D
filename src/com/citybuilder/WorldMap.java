@@ -92,7 +92,7 @@ public class WorldMap {
                     Building t = all.get(new Random().nextInt(all.size()));
                     if (t.type != BuildingType.TOWN_HALL && t.type != BuildingType.FIRE_STATION && !t.onFire) {
                         t.onFire = true; t.fireProgress = 15.0;
-                        lastEventMessage = String.format("[01.%02d.%04d] ПОЖАР в здании «%s»!", month, year, t.type.title);
+                        lastEventMessage = String.format("[01.%02d.%04d] ПОЖАР в здании «%s»!", month, year, t.type.getTitle());
                         floatingTexts.add(new FloatingText("ПОЖАР!", t.gx, t.gy, Color.RED));
                     }
                 } else lastEventMessage = String.format("[01.%02d.%04d] Новый месяц прошёл без пожаров.", month, year);
