@@ -54,9 +54,9 @@ jobs:
       - run: |
           mkdir -p linux-flatpak/jdk21
           cp -rL "$JAVA_HOME"/* linux-flatpak/jdk21/
-          dbus-uuidgen > /etc/machine-id && flatpak-builder --disable-rofiles-fuse --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
+          flatpak-builder --disable-rofiles-fuse --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
           flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
-      - uses: actions/upload-artifact@v4
+      - uuses: actions/upload-artifact@v4
         with: {name: CityBuilder25D-Flatpak, path: CityBuilder25D.flatpak}
 
   build-android-apk:
@@ -70,8 +70,7 @@ jobs:
           cp src/com/citybuilder/*.java android-apk/app/src/main/java/com/citybuilder/
           rm -f android-apk/app/src/main/java/com/citybuilder/GamePanel.java android-apk/app/src/main/java/com/citybuilder/GameWindow.java android-apk/app/src/main/java/com/citybuilder/Main.java android-apk/app/src/main/java/com/citybuilder/TrayHelper.java
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          cd android-apk && gradle assembleDebug --no-daemon --no-daemon
+          cd android-apk && gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../CityBuilder25D-Android.apk
       - uses: actions/upload-artifact@v4
         with: {name: CityBuilder25D-Android-APK, path: CityBuilder25D-Android.apk}
