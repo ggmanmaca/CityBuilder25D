@@ -1,2 +1,2 @@
 package com.citybuilder;
-public class Version{public static final String CURRENT="0.0.7.8 alpha",TITLE="CityBuilder 2.5D — v"+CURRENT;}
+public class Version{public static final String CURRENT="0.0.7.9 alpha",TITLE="CityBuilder 2.5D — v"+CURRENT;}
