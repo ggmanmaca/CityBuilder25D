@@ -62,7 +62,7 @@ public class GamePanel extends JPanel {
             else if (!bt.waterOnly && t.terrain != Tile.Terrain.GRASS) world.lastEventMessage = "Сначала расчистите клетку!";
             else if (world.res.canAfford(bt.costGold, bt.costWood, bt.costStone, bt.costOil)) {
                 world.res.spend(bt.costGold, bt.costWood, bt.costStone, bt.costOil);
-                t.building = new Building(bt, t.gx, t.gy);
+                t.building = new Building(bt, t.gx, t.gy, false);
                 world.floatingTexts.add(new FloatingText("Построено: " + bt.getTitle(), t.gx, t.gy, Color.WHITE));
             } else world.lastEventMessage = "Не хватает ресурсов!";
         }
@@ -154,7 +154,7 @@ public class GamePanel extends JPanel {
     private void drawLbl(Graphics2D g2, Building b) {
         Point2D.Double p = g2s(b.gx+0.5, b.gy+0.5);
         int y = (int)(p.y - (b.getVisualHeight() + (b.type == BuildingType.TOWN_HALL ? 42 : 20)) * zoom);
-        String txt = (b.onFire ? Lang.t("[ПОЖАР! ", "[FIRE! ")+(int)b.fireProgress+"%] " : "") + b.type.getTitle() + " [Ур." + b.level + "]";
+        String txt = (!b.isBuilt() ? Lang.t("[Стройка: ", "[Build: ") + b.getBuildPercent() + "%] " : (b.onFire ? Lang.t("[ПОЖАР! ", "[FIRE! ")+(int)b.fireProgress+"%] " : "") + b.type.getTitle() + " [Ур." + b.level + "]");
         int w = g2.getFontMetrics().stringWidth(txt) + 12, x = (int)p.x - w/2;
         g2.setColor(new Color(18,22,30,215)); g2.fillRoundRect(x, y-18, w, 18, 8, 8);
         g2.setColor(Color.WHITE); g2.drawString(txt, x+6, y-5);

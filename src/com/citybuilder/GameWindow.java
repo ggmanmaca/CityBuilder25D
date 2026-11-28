@@ -30,6 +30,26 @@ public class GameWindow extends JFrame {
         lblStatus.setForeground(new Color(255, 220, 110));
         JPanel ctrl = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0)); ctrl.setOpaque(false);
 
+        JButton btnAch = new JButton(Lang.t("Достижения", "Achievements"));
+        btnAch.setBackground(new Color(185, 135, 35)); btnAch.setForeground(Color.WHITE);
+        btnAch.addActionListener(e -> {
+            StringBuilder sb = new StringBuilder();
+            for (AchievementsAndLog.Ach a : world.achievements.list)
+                sb.append(a.unlocked ? "[OK] " : "[  ] ").append(a.getName()).append(" (+").append(a.rewardGold).append("g) — ").append(a.getDesc()).append("\n");
+            JOptionPane.showMessageDialog(this, sb.toString(), Lang.t("Достижения", "Achievements"), JOptionPane.INFORMATION_MESSAGE);
+        });
+        ctrl.add(btnAch);
+
+        JButton btnLog = new JButton(Lang.t("Обновления", "Changelog"));
+        btnLog.setBackground(new Color(95, 75, 145)); btnLog.setForeground(Color.WHITE);
+        btnLog.addActionListener(e -> {
+            JTextArea ta = new JTextArea(AchievementsAndLog.getChangelogText(), 20, 52); ta.setEditable(false);
+            JOptionPane.showMessageDialog(this, new JScrollPane(ta), Lang.t("История обновлений", "Update Changelog"), JOptionPane.INFORMATION_MESSAGE);
+        });
+        ctrl.add(btnLog);
+
+        JButton bAch = new JButton(Lang.t("Достижения", "Achievements")); bAch.setBackground(new Color(185,135,35)); bAch.setForeground(Color.WHITE); bAch.addActionListener(e -> { StringBuilder sb = new StringBuilder(); for (AchievementsAndLog.Ach a : world.achievements.list) sb.append(a.unlocked ? "[OK] " : "[  ] ").append(a.getName()).append(" (+").append(a.rewardGold).append("g) — ").append(a.getDesc()).append("\n"); JOptionPane.showMessageDialog(this, sb.toString(), Lang.t("Достижения", "Achievements"), 1); }); ctrl.add(bAch);
+        JButton bLog = new JButton(Lang.t("Обновления", "Changelog")); bLog.setBackground(new Color(95,75,145)); bLog.setForeground(Color.WHITE); bLog.addActionListener(e -> { JTextArea ta = new JTextArea(AchievementsAndLog.getChangelogText(), 18, 48); ta.setEditable(false); JOptionPane.showMessageDialog(this, new JScrollPane(ta), Lang.t("Обновления", "Changelog"), 1); }); ctrl.add(bLog);
         JButton btnLang = new JButton("RU / EN");
         btnLang.setBackground(new Color(65, 95, 145)); btnLang.setForeground(Color.WHITE); btnLang.setFocusPainted(false);
         btnLang.addActionListener(e -> {
@@ -104,12 +124,12 @@ public class GameWindow extends JFrame {
     private void updateTop() {
         ResourceManager r = world.res;
         if (Lang.isEn) {
-            lblRes.setText(String.format("Gold: %.0f (+%.1f) | Wood: %.0f (+%.1f) | Stone: %.0f (+%.1f) | Food: %.0f (%+.1f) | Oil: %.0f (%+.1f) | Pop: %d/%d",
-                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation));
+            lblRes.setText(String.format("Gold: %.0f (+%.1f) | Wood: %.0f (+%.1f) | Stone: %.0f (+%.1f) | Food: %.0f (%+.1f) | Oil: %.0f (%+.1f) | Pop: %d/%d | Left: %d | Left: %d",
+                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens));
             lblStatus.setText(String.format("[%s | Date: %02d.%02d.%04d]  %s", Version.CURRENT, world.day, world.month, world.year, world.lastEventMessage));
         } else {
-            lblRes.setText(String.format("Золото: %.0f (+%.1f) | Дерево: %.0f (+%.1f) | Камень: %.0f (+%.1f) | Еда: %.0f (%+.1f) | Нефть: %.0f (%+.1f) | Жители: %d/%d",
-                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation));
+            lblRes.setText(String.format("Золото: %.0f (+%.1f) | Дерево: %.0f (+%.1f) | Камень: %.0f (+%.1f) | Еда: %.0f (%+.1f) | Нефть: %.0f (%+.1f) | Жители: %d/%d | Улетели: %d | Улетели: %d",
+                    r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens));
             lblStatus.setText(String.format("[%s | Дата: %02d.%02d.%04d]  %s", Version.CURRENT, world.day, world.month, world.year, world.lastEventMessage));
         }
     }
