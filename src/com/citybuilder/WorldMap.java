@@ -60,7 +60,7 @@ public class WorldMap {
 
         for (int x = 0; x < SIZE; x++) for (int y = 0; y < SIZE; y++) {
             Building b = tiles[x][y].building; if (b == null) continue;
-            if (!b.isBuilt()) {
+            if (!b.isBuilt()) { b.buildProgress += Math.max(dt, 0.05);
                 b.buildProgress += dt;
                 if (b.isBuilt()) {
                     achievements.unlock("FIRST_BUILD", this);
