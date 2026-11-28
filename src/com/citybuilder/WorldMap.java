@@ -51,13 +51,13 @@ public class WorldMap {
                 case POLICE_STATION -> happy += 8 * b.level;
                 case SAWMILL -> w += 4.0 + add;
                 case MINE -> s += 4.0 + add;
-                case FARM -> f += 5.0 + add;
-                case WINDMILL -> f += 7.5 + add;
-                case MARKET -> { f += 3.5 + add; happy += 4; }
-                case OIL_PUMP -> o += 2.8 + add;
-                case OIL_RIG -> o += 6.5 + add;
+                case FARM -> f += 4.0 + add;
+                case WINDMILL -> f += 4.0 + add;
+                case MARKET -> { f += 4.0 + add; happy += 4; }
+                case OIL_PUMP -> o += 4.0 + add;
+                case OIL_RIG -> o += 4.0 + add;
                 case GOLD_MINE -> g += 9.0 + add;
-                case FACTORY -> { if (res.oil >= 1.0) { g += 15.0 + add; o -= 1.0; } }
+                case FACTORY -> { if (res.oil >= 1.0) { g += 14.0 + add; o -= 1.0; } }
                 case POWER_PLANT -> mult += 0.12 * b.level;
                 case WAREHOUSE -> cap += 600 * b.level;
                 case FOUNDER_STATUE -> mult += 0.25;
