@@ -54,7 +54,7 @@ jobs:
       - run: |
           mkdir -p linux-flatpak/jdk21
           cp -rL "$JAVA_HOME"/* linux-flatpak/jdk21/
-          flatpak-builder --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
+          dbus-uuidgen > /etc/machine-id && flatpak-builder --disable-rofiles-fuse --force-clean --repo=repo build-dir linux-flatpak/io.github.citybuilder25d.yml
           flatpak build-bundle repo CityBuilder25D.flatpak io.github.citybuilder25d
       - uses: actions/upload-artifact@v4
         with: {name: CityBuilder25D-Flatpak, path: CityBuilder25D.flatpak}
