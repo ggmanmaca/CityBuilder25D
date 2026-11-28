@@ -1,0 +1,8 @@
+Package: citybuilder25d
+Version: 0.0.6.2-alpha
+Section: games
+Priority: optional
+Architecture: all
+Depends: default-jre | openjdk-21-jre
+Maintainer: CityBuilder
+Description: 2.5D City Builder
