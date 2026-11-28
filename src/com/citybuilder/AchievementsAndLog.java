@@ -29,7 +29,7 @@ public class AchievementsAndLog {
         for (Ach a : list) {
             if (a.id.equals(id) && !a.unlocked) {
                 a.unlocked = true;
-                w.res.gold += a.rewardGold;
+                int gm=Math.max(1,a.rewardGold/200); w.res.gems+=gm; w.res.gold+=a.rewardGold;
                 w.lastEventMessage = Lang.t("ДОСТИЖЕНИЕ: ", "ACHIEVEMENT: ") + a.getName() + " (+" + a.rewardGold + Lang.t("з)", "g)");
             }
         }
@@ -38,7 +38,10 @@ public class AchievementsAndLog {
     public static String getChangelogText() {
         if (Lang.isEn) {
             return """
-                === v0.0.6 alpha [MAJOR UPDATE] ===
+                === v0.0.7 alpha ===
+* Removed taxes. Added Save/Load & Skin Shop (Gems: 10k Gold = 1 Gem, +1 every 3m, +Achievements).
+
+=== v0.0.6 alpha [MAJOR UPDATE] ===
                 * Added real-time construction timers for buildings (2s, 5s, 7s for Emergency, 10s for high-tier).
                 * Gold income is now paid out every 2 seconds (prevents 5x speed exploit).
                 * Added Emigration tracker ("Left: X") when citizens leave due to hunger or fires.
@@ -63,7 +66,10 @@ public class AchievementsAndLog {
                 """;
         }
         return """
-            === v0.0.6 alpha [БОЛЬШОЕ ОБНОВЛЕНИЕ] ===
+            === v0.0.7 alpha ===
+* Removed taxes. Added Save/Load & Skin Shop (Gems: 10k Gold = 1 Gem, +1 every 3m, +Achievements).
+
+=== v0.0.6 alpha [БОЛЬШОЕ ОБНОВЛЕНИЕ] ===
             * Добавлено время строительства зданий (2 сек — базовые, 5 сек — фермы и уникальные, 7 сек — вся категория экстренных служб, 10 сек — самые прибыльные и крутые).
             * Выплата золота переведена на цикл раз в 2 секунды (исправлен баланс на скорости 5x).
             * Добавлена эмиграция жителей с точным счётчиком: «Улетели: X» (при голоде, низком счастье или пожарах).

@@ -8,9 +8,10 @@ public class WorldMap {
     public final ResourceManager res = new ResourceManager();
     public final List<FloatingText> floatingTexts = new ArrayList<>();
     public final AchievementsAndLog achievements = new AchievementsAndLog();
+    public final SkinManager skinManager = new SkinManager();
     public int unlockedRadius = 6, expansionCost = 350;
     public int departedCitizens = 0; // Счётчик "Улетели: X"
-    public double dayTimer = 0, goldPayoutTimer = 0, pendingGold = 0;
+    public double gemTimer = 0, dayTimer = 0, goldPayoutTimer = 0, pendingGold = 0;
     public int day = 1, month = 1, year = 1;
     public String lastEventMessage = Lang.t("Добро пожаловать в " + Version.TITLE + "!", "Welcome to " + Version.TITLE + "!");
 
@@ -74,12 +75,12 @@ public class WorldMap {
             int lv = b.level;
             switch (b.type) {
                 case TOWN_HALL -> { g += 4.5 * lv; popCap += 15 * lv; }
-                case HUT -> { g += 2.5 * lv; popCap += 12 * lv; }
-                case TAVERN -> { g += 5 * lv; happy += 6 * lv; }
+                case HUT -> { popCap += 12 * lv; }
+                case TAVERN -> { happy += 6 * lv; }
                 case CLINIC -> { happy += 5 * lv; popCap += 6 * lv; }
                 case HOSPITAL -> { happy += 10 * lv; popCap += 14 * lv; }
                 case FIRE_STATION -> { firePower += 12 * lv; happy += 3 * lv; }
-                case POLICE_STATION -> { g += 4 * lv; happy += 7 * lv; }
+                case POLICE_STATION -> { happy += 8 * lv; }
                 case RESCUE_SERVICE -> { rescuePower += 15 * lv; happy += 5 * lv; }
                 case SAWMILL -> w += 4.5 * lv;
                 case MINE -> s += 4.0 * lv;
@@ -91,7 +92,7 @@ public class WorldMap {
                 case FACTORY -> { g += 15.0 * lv; o -= 1.0 * lv; }
                 case POWER_PLANT -> { mult += 0.12 * lv; o -= 1.2 * lv; }
                 case WAREHOUSE -> storage += 600 * lv;
-                case MARKET -> g += 8.0 * lv;
+                case MARKET -> { f += 3.5 * lv; happy += 4 * lv; }
                 case BARRACKS -> army += 15 * lv;
                 case ARCHERY -> army += 12 * lv;
                 case BLACKSMITH -> army += 18 * lv;
@@ -171,6 +172,7 @@ public class WorldMap {
         if (res.population >= 500) achievements.unlock("POP_500", this);
         if (res.gold >= 5000) achievements.unlock("GOLD_5K", this);
 
+        gemTimer += dt; if (gemTimer >= 180.0) { gemTimer -= 180.0; res.gems++; lastEventMessage = Lang.t("+1 Изумруд за 3 мин!", "+1 Gem (3 min)!"); }
         res.clampResources();
         floatingTexts.removeIf(ft -> !ft.update());
     }

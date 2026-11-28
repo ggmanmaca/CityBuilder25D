@@ -35,7 +35,16 @@ public class GameWindow extends JFrame {
         btnExp = new JButton("Расширить / Expand (" + world.expansionCost + ")"); btnExp.addActionListener(e -> { world.expandTerritory(); btnExp.setText("Расширить / Expand (" + world.expansionCost + ")"); }); ctrl.add(btnExp);
         for (int sp : new int[]{0,1,2,5}) { JButton b = new JButton(sp==0?"||":sp+"x"); b.addActionListener(e -> speed=sp); ctrl.add(b); }
         JPanel bot = new JPanel(new BorderLayout()); bot.setOpaque(false); bot.add(lblStatus, BorderLayout.WEST); bot.add(ctrl, BorderLayout.EAST);
-        top.add(lblRes, BorderLayout.NORTH); top.add(bot, BorderLayout.SOUTH); return top;
+        JPanel lc=new JPanel(new FlowLayout(FlowLayout.LEFT,6,0)); lc.setOpaque(false);
+        JButton bSk=new JButton("Скины / Skins"); bSk.setBackground(new Color(210,85,140)); bSk.setForeground(Color.WHITE);
+        bSk.addActionListener(e->{ JPanel p=new JPanel(new GridLayout(0,1,5,5)); p.add(new JLabel(Lang.t("Изумруды: ","Gems: ")+world.res.gems));
+            JButton ex=new JButton(Lang.t("10 000 золота -> +1 Изумруд","10,000 Gold -> +1 Gem")); ex.addActionListener(ev->{if(world.res.gold>=10000){world.res.gold-=10000;world.res.gems++;SwingUtilities.getWindowAncestor(ex).dispose();}}); p.add(ex);
+            for(var sk:world.skinManager.skins){ JButton sb=new JButton(sk.name()+(sk.ok?" [OK]":" ("+sk.price+" Gems)")); sb.setBackground(sk.r); sb.setForeground(Color.WHITE);
+                sb.addActionListener(ev->{if(sk.ok)world.skinManager.active=sk; else if(world.res.gems>=sk.price){world.res.gems-=sk.price;sk.ok=true;world.skinManager.active=sk;} gamePanel.repaint(); SwingUtilities.getWindowAncestor(sb).dispose();}); p.add(sb); }
+            JOptionPane.showMessageDialog(this,p,"Skin Shop",JOptionPane.PLAIN_MESSAGE); }); lc.add(bSk);
+        JButton bSv=new JButton("Save"); bSv.addActionListener(e->SaveManager.save(world)); lc.add(bSv);
+        JButton bLd=new JButton("Load"); bLd.addActionListener(e->{SaveManager.load(world);refreshInspector();gamePanel.repaint();}); lc.add(bLd);
+        bot.add(lc,BorderLayout.CENTER); top.add(lblRes, BorderLayout.NORTH); top.add(bot, BorderLayout.SOUTH); return top;
     }
     private void rebuildBottom() {
         bottomWrap.removeAll();
