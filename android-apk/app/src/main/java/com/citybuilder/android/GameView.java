@@ -41,4 +41,8 @@ public class GameView extends View {
         } else if(e.getAction()==MotionEvent.ACTION_MOVE){ cx += x-lx; cy += y-ly; lx=x; ly=y; }
         return true;
     }
-}
+p.setColor(Color.rgb(18,65,165)); c.drawRoundRect(15,100,235,175,16,16,p);
+        p.setColor(Color.BLACK); c.drawRect(28,122,64,160,p);
+        p.setColor(Color.WHITE); c.drawRect(31,125,61,157,p);
+        p.setColor(Color.rgb(65,165,75)); c.drawRect(25,134,67,146,p);
+        }

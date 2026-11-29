@@ -36,7 +36,22 @@ public class GameWindow extends JFrame {
         for (int sp : new int[]{0,1,2,5}) { JButton b = new JButton(sp==0?"||":sp+"x"); b.addActionListener(e -> speed=sp); ctrl.add(b); }
         JPanel bot = new JPanel(new BorderLayout()); bot.setOpaque(false); bot.add(lblStatus, BorderLayout.WEST); bot.add(ctrl, BorderLayout.EAST);
         JPanel lc=new JPanel(new FlowLayout(FlowLayout.LEFT,6,0)); lc.setOpaque(false);
-        JButton bSk=new JButton("Скины / Skins"); bSk.setBackground(new Color(210,85,140)); bSk.setForeground(Color.WHITE);
+        JButton bSk=new JButton("Магазин скинов / Skins", new Icon() {
+            public int getIconWidth() { return 22; }
+            public int getIconHeight() { return 22; }
+            public void paintIcon(Component c, Graphics g, int x, int y) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(18, 65, 165)); g2.fillRoundRect(x, y, 22, 22, 6, 6);
+                g2.setColor(Color.BLACK); g2.fillRect(x+4, y+7, 14, 12);
+                g2.setColor(Color.WHITE); g2.fillRect(x+5, y+8, 12, 10);
+                g2.setStroke(new BasicStroke(2f)); g2.drawArc(x+7, y+3, 8, 8, 0, 180);
+                g2.setColor(new Color(65, 165, 75)); g2.fillRect(x+3, y+11, 16, 4);
+                g2.setColor(Color.BLACK); g2.drawRect(x+3, y+11, 16, 4);
+                g2.dispose();
+            }
+        });
+        bSk.setBackground(new Color(210,85,140)); bSk.setForeground(Color.WHITE);
         bSk.addActionListener(e->{ JPanel p=new JPanel(new GridLayout(0,1,5,5)); p.add(new JLabel(Lang.t("Изумруды: ","Gems: ")+world.res.gems));
             JButton ex=new JButton(Lang.t("10 000 золота -> +1 Изумруд","10,000 Gold -> +1 Gem")); ex.addActionListener(ev->{if(world.res.gold>=10000){world.res.gold-=10000;world.res.gems++;SwingUtilities.getWindowAncestor(ex).dispose();}}); p.add(ex);
             for(var sk:world.skinManager.skins){ JButton sb=new JButton(sk.name()+(sk.ok?" [OK]":" ("+sk.price+" Gems)")); sb.setBackground(sk.r); sb.setForeground(Color.WHITE);
