@@ -73,6 +73,8 @@ public class GameWindow extends JFrame {
                 JButton sb = new JButton(Lang.t("Войти: ","Join: ") + sp.get(0) + " (" + sp.get(1) + ")");
                 sb.addActionListener(ev -> NetMultiplayer.joinHost(sp.get(1), world)); p.add(sb);
             }
+            JButton hostBtn=new JButton(Lang.t("Создать свой сервер (в игре)","Host Server in Game"));
+            hostBtn.addActionListener(ev->{ String pStr=JOptionPane.showInputDialog(this,Lang.t("Порт сервера (по умолчанию 25565):","Server port (default 25565):"),"25565"); if(pStr!=null){ int pt=Integer.parseInt(pStr.trim()); DedicatedServer.startAsync(pt); NetMultiplayer.joinHost("127.0.0.1:"+pt,world); } }); p.add(hostBtn);
             JButton add=new JButton(Lang.t("+ Добавить сервер сообщества","+ Add Community Server"));
             add.addActionListener(ev->{ String nm=JOptionPane.showInputDialog(this,"Название сервера:"); String ip=JOptionPane.showInputDialog(this,"IP:Порт (напр. 192.168.1.5:25565):"); if(nm!=null&&ip!=null) NetMultiplayer.addServer(nm+";"+ip); }); p.add(add);
             JButton g1=new JButton(Lang.t("Отправить на сервер +200 золота","Send +200 Gold")); g1.addActionListener(ev->{if(NetMultiplayer.active&&world.res.gold>=200){world.res.gold-=200;NetMultiplayer.sendGift("GOLD",200);}}); p.add(g1);

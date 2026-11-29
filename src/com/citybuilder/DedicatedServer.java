@@ -2,6 +2,7 @@ package com.citybuilder;
 import java.io.*; import java.net.*; import java.util.*; import java.util.concurrent.*;
 public class DedicatedServer {
     private static final List<PrintWriter> clients = new CopyOnWriteArrayList<>();
+    public static void startAsync(int port) { Thread t = new Thread(() -> run(port)); t.setDaemon(true); t.start(); }
     public static void run(int port) {
         System.out.println("CityBuilder 2.5D Community Server started on port " + port);
         try (ServerSocket ss = new ServerSocket(port)) {
