@@ -144,7 +144,12 @@ public class GamePanel extends JPanel {
             int py = (int)(p.y - (h+6)*zoom); double sw = Math.sin(animTime*4.5)*6*zoom;
             g2.setColor(Color.ORANGE); g2.drawLine((int)(p.x-13*zoom), (int)(py+sw), (int)(p.x+13*zoom), (int)(py-sw));
         } else prism(g2, b.gx, b.gy, 0.78, h, (world.skinManager.active.id.equals("CLASSIC")?b.type.baseColor:world.skinManager.active.r));
-        if (b.onFire) {
+        if (b.onFire || b.type == BuildingType.FACTORY || b.type == BuildingType.POWER_PLANT) {
+                long t = System.currentTimeMillis() / 120; int dy = (int)(t % 18);
+                g2.setColor(b.onFire ? new Color(35, 35, 35, 170) : new Color(235, 240, 245, 130));
+                int px=(int)(getWidth()/2+camX+(b.gx-b.gy)*36*zoom), py=(int)(getHeight()/2+camY+(b.gx+b.gy)*18*zoom); g2.fillOval(px - 6 + (int)(Math.sin(t * 0.4) * 4), py - 10 - dy, 12, 10);
+            }
+            if (b.onFire) {
             int fy = (int)(p.y - h*zoom), fl = (int)(Math.sin(animTime*18)*4*zoom);
             g2.setColor(new Color(255,60,0,210)); g2.fillOval((int)(p.x-12*zoom), fy-18+fl, (int)(24*zoom), (int)(22*zoom));
             g2.setColor(new Color(255,210,40,230)); g2.fillOval((int)(p.x-7*zoom), fy-12-fl, (int)(14*zoom), (int)(15*zoom));

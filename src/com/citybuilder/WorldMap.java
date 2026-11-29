@@ -8,7 +8,8 @@ public class WorldMap {
     public final AchievementsAndLog achievements = new AchievementsAndLog();
     public final SkinManager skinManager = new SkinManager();
     public int unlockedRadius = 6, expansionCost = 350, departedCitizens = 0, day = 1, month = 1, year = 1;
-    public double secTimer = 0, goldTimer = 0, gemTimer = 0, dayTimer = 0;
+    public double secTimer = 0, goldTimer = 0, gemTimer = 0, dayTimer = 0, marketTimer = 0;
+    public int pWood = 120, pStone = 150, pFood = 90, pOil = 260;
     public String lastEventMessage = "Ready!";
     public WorldMap() {
         Random rnd = new Random(108); int c = SIZE / 2;
@@ -69,6 +70,7 @@ public class WorldMap {
         if (res.food > 5 && happy >= 45 && res.population < res.maxPopulation && Math.random() < 0.08) res.population++;
         else if ((res.food <= 0 || happy < 40 || fires > 0) && res.population > 1 && Math.random() < 0.04) { res.population--; departedCitizens++; }
         gemTimer += dt; if (gemTimer >= 45.0) { gemTimer -= 45.0; res.gems++; lastEventMessage = Lang.t("+1 Изумруд!", "+1 Gem!"); }
+        marketTimer += dt; if (marketTimer >= 60.0) { marketTimer -= 60.0; Random mr = new Random(); pWood = 85 + mr.nextInt(80); pStone = 105 + mr.nextInt(90); pFood = 65 + mr.nextInt(60); pOil = 190 + mr.nextInt(140); lastEventMessage = Lang.t("Курсы на Бирже обновились!", "Market rates updated!"); }
         dayTimer += dt; if (dayTimer >= 1.5) { dayTimer -= 1.5; if (++day > 30) { day = 1; if (++month > 12) { month = 1; year++; }
             if (all.size() > 1 && Math.random() < 0.6) { Building t = all.get(new Random().nextInt(all.size())); if (t.type != BuildingType.TOWN_HALL && t.type != BuildingType.FIRE_STATION) { t.onFire = true; t.fireProgress = 15; } } } }
         for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) {

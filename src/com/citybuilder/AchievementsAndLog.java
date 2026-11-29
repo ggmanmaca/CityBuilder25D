@@ -38,7 +38,13 @@ public class AchievementsAndLog {
     public static String getChangelogText() {
         if (Lang.isEn) {
             return """
-                === v0.0.8 alpha ===
+                === v0.1.0 beta ===
+* First Beta Release!
+* Added 1-minute Dynamic Trade Exchange.
+* Added Community Dedicated Servers (--server) & Server Browser.
+* Added smoke & steam particles.
+
+=== v0.0.8 alpha ===
 * Base production strictly 4.0/s (+1.0/s per level).
 * Added visual service radius (4 + level tiles) for Fire, Rescue, Police & Medical buildings.
 * Fire extinguishing time: 4s for 1 Fire Station, 2s for 2, etc.
@@ -71,7 +77,13 @@ public class AchievementsAndLog {
                 """;
         }
         return """
-            === v0.0.8 alpha ===
+            === v0.1.0 beta ===
+* First Beta Release!
+* Added 1-minute Dynamic Trade Exchange.
+* Added Community Dedicated Servers (--server) & Server Browser.
+* Added smoke & steam particles.
+
+=== v0.0.8 alpha ===
 * Base production strictly 4.0/s (+1.0/s per level).
 * Added visual service radius (4 + level tiles) for Fire, Rescue, Police & Medical buildings.
 * Fire extinguishing time: 4s for 1 Fire Station, 2s for 2, etc.

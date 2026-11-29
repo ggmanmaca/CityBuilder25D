@@ -69,7 +69,7 @@ public class GameView extends View {
         p.setColor(Color.rgb(65,165,75)); c.drawRect(25,134,67,146,p);
         p.setColor(Color.WHITE); p.setTextSize(28); c.drawText("Магазин",75,147,p);
         p.setColor(Color.rgb(45,130,175)); c.drawRoundRect(15,190,235,260,16,16,p);
-        p.setColor(Color.WHITE); c.drawText("Достижения",32,235,p);
+        p.setColor(Color.WHITE); c.drawText("Достижения",32,235,p); p.setColor(Color.rgb(45,145,95)); c.drawRoundRect(15,275,235,345,16,16,p); p.setColor(Color.WHITE); c.drawText("Биржа (+Зол)",32,320,p);
         if(modal==1){
             p.setColor(Color.argb(240,25,30,42)); c.drawRoundRect(w*0.2f,100,w*0.8f,h-150,20,20,p);
             p.setColor(Color.WHITE); c.drawText("МАГАЗИН СКИНОВ (Изумруды: "+gems+") — Нажми чтобы закрыть",w*0.23f,150,p);
@@ -97,7 +97,7 @@ public class GameView extends View {
             }
             if(modal==2){ modal=0; return true; }
             if(x>=15 && x<=235 && y>=100 && y<=175){ modal=1; return true; }
-            if(x>=15 && x<=235 && y>=190 && y<=260){ modal=2; return true; }
+            if(x>=15 && x<=235 && y>=190 && y<=260){ modal=2; return true; } if(x>=15 && x<=235 && y>=275 && y<=345){ if(wood>=100){wood-=100;gold+=120;} else if(stone>=100){stone-=100;gold+=150;} saveGame(); return true; }
             if(y>h-115){ sel=Math.min(3,(int)(x/(w/4f))); return true; }
             float dx=(x-w/2f-cx)/40f, dy=(y-h/2f-cy)/20f;
             int gx=Math.round((dx+dy)/2f), gy=Math.round((dy-dx)/2f);

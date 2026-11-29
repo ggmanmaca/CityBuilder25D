@@ -57,6 +57,26 @@ public class GameWindow extends JFrame {
             for(var sk:world.skinManager.skins){ JButton sb=new JButton(sk.name()+(sk.ok?" [OK]":" ("+sk.price+" Gems)")); sb.setBackground(sk.r); sb.setForeground(Color.WHITE);
                 sb.addActionListener(ev->{if(sk.ok)world.skinManager.active=sk; else if(world.res.gems>=sk.price){world.res.gems-=sk.price;sk.ok=true;world.skinManager.active=sk;} gamePanel.repaint(); SwingUtilities.getWindowAncestor(sb).dispose();}); p.add(sb); }
             JOptionPane.showMessageDialog(this,p,"Skin Shop",JOptionPane.PLAIN_MESSAGE); }); lc.add(bSk);
+        JButton bTr=new JButton(Lang.t("Биржа","Trade")); bTr.setBackground(new Color(45,145,95)); bTr.setForeground(Color.WHITE);
+        bTr.addActionListener(e->{ JPanel p=new JPanel(new GridLayout(0,1,5,5));
+            p.add(new JLabel(Lang.t("Смена курса через: ","Next rate in: ") + Math.max(0, 60 - (int)world.marketTimer) + "s"));
+            JButton sW=new JButton(Lang.t("Продать 100 дерева -> +"+world.pWood+" з.","Sell 100 wood -> +"+world.pWood+"g")); sW.addActionListener(ev->{if(world.res.wood>=100){world.res.wood-=100;world.res.gold+=world.pWood;}}); p.add(sW);
+            JButton sS=new JButton(Lang.t("Продать 100 камня -> +"+world.pStone+" з.","Sell 100 stone -> +"+world.pStone+"g")); sS.addActionListener(ev->{if(world.res.stone>=100){world.res.stone-=100;world.res.gold+=world.pStone;}}); p.add(sS);
+            JButton sO=new JButton(Lang.t("Продать 50 нефти -> +"+world.pOil+" з.","Sell 50 oil -> +"+world.pOil+"g")); sO.addActionListener(ev->{if(world.res.oil>=50){world.res.oil-=50;world.res.gold+=world.pOil;}}); p.add(sO);
+            JButton bF=new JButton(Lang.t("Купить 100 еды за "+world.pFood+" з.","Buy 100 food for "+world.pFood+"g")); bF.addActionListener(ev->{if(world.res.gold>=world.pFood){world.res.gold-=world.pFood;world.res.food+=100;}}); p.add(bF);
+            JOptionPane.showMessageDialog(this,p,Lang.t("Биржа (курс раз в 1 мин)","Trade Exchange (1m rates)"),JOptionPane.PLAIN_MESSAGE); }); lc.add(bTr);
+        JButton bMp=new JButton(Lang.t("Серверы","Servers")); bMp.setBackground(new Color(125,75,185)); bMp.setForeground(Color.WHITE);
+        bMp.addActionListener(e->{ JPanel p=new JPanel(new GridLayout(0,1,5,5));
+            p.add(new JLabel("Статус: " + NetMultiplayer.peerInfo));
+            for (String srv : NetMultiplayer.getServers()) {
+                java.util.List<String> sp = Arrays.asList(srv.split(";"));
+                JButton sb = new JButton(Lang.t("Войти: ","Join: ") + sp.get(0) + " (" + sp.get(1) + ")");
+                sb.addActionListener(ev -> NetMultiplayer.joinHost(sp.get(1), world)); p.add(sb);
+            }
+            JButton add=new JButton(Lang.t("+ Добавить сервер сообщества","+ Add Community Server"));
+            add.addActionListener(ev->{ String nm=JOptionPane.showInputDialog(this,"Название сервера:"); String ip=JOptionPane.showInputDialog(this,"IP:Порт (напр. 192.168.1.5:25565):"); if(nm!=null&&ip!=null) NetMultiplayer.addServer(nm+";"+ip); }); p.add(add);
+            JButton g1=new JButton(Lang.t("Отправить на сервер +200 золота","Send +200 Gold")); g1.addActionListener(ev->{if(NetMultiplayer.active&&world.res.gold>=200){world.res.gold-=200;NetMultiplayer.sendGift("GOLD",200);}}); p.add(g1);
+            JOptionPane.showMessageDialog(this,p,Lang.t("Серверы сообщества (запуск: citybuilder25d --server 25565)","Community Servers"),JOptionPane.PLAIN_MESSAGE); }); lc.add(bMp);
         JButton bSv=new JButton("Save"); bSv.addActionListener(e->SaveManager.save(world)); lc.add(bSv);
         JButton bLd=new JButton("Load"); bLd.addActionListener(e->{SaveManager.load(world);refreshInspector();gamePanel.repaint();}); lc.add(bLd);
         bot.add(lc,BorderLayout.CENTER); top.add(lblRes, BorderLayout.NORTH); top.add(bot, BorderLayout.SOUTH); return top;
