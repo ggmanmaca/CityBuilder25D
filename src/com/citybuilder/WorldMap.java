@@ -36,7 +36,7 @@ public class WorldMap {
         return false;
     }
     public void tick(double dt) {
-        double g=2.0, w=0, s=0, f=0, o=0, cap=1200, mult=1.0; int popCap=20, happy=75, fireP=0, fires=0;
+        double g=2.0, w=4.0, s=4.0, f=4.0, o=4.0, cap=1200, mult=1.0; int popCap=20, happy=75, fireP=0, fires=0;
         List<Building> all = new ArrayList<>();
         for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) {
             Building b = tiles[x][y].building; if (b == null || !b.isBuilt()) continue;
@@ -61,7 +61,7 @@ public class WorldMap {
                 default -> {}
             }
         }
-        f -= res.population * 0.18; happy = Math.max(10, Math.min(100, happy - fires * 8 - (res.food <= 0 ? 25 : 0)));
+        f -= Math.max(0, res.population - 10) * 0.18; happy = Math.max(10, Math.min(100, happy - fires * 8 - (res.food <= 0 ? 25 : 0)));
         res.goldRate = g * mult; res.woodRate = w * mult; res.stoneRate = s * mult; res.foodRate = f; res.oilRate = o * mult;
         res.maxPopulation = popCap; res.happiness = happy; res.storageLimit = cap;
         res.gold += res.goldRate * dt; res.wood += res.woodRate * dt; res.stone += res.stoneRate * dt;
