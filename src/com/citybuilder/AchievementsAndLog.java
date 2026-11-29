@@ -38,7 +38,12 @@ public class AchievementsAndLog {
     public static String getChangelogText() {
         if (Lang.isEn) {
             return """
-                === v0.0.7 alpha ===
+                === v0.0.8 alpha ===
+* Base production strictly 4.0/s (+1.0/s per level).
+* Added visual service radius (4 + level tiles) for Fire, Rescue, Police & Medical buildings.
+* Fire extinguishing time: 4s for 1 Fire Station, 2s for 2, etc.
+
+=== v0.0.7 alpha ===
 * Removed taxes. Added Save/Load & Skin Shop (Gems: 10k Gold = 1 Gem, +1 every 3m, +Achievements).
 
 === v0.0.6 alpha [MAJOR UPDATE] ===
@@ -66,7 +71,12 @@ public class AchievementsAndLog {
                 """;
         }
         return """
-            === v0.0.7 alpha ===
+            === v0.0.8 alpha ===
+* Base production strictly 4.0/s (+1.0/s per level).
+* Added visual service radius (4 + level tiles) for Fire, Rescue, Police & Medical buildings.
+* Fire extinguishing time: 4s for 1 Fire Station, 2s for 2, etc.
+
+=== v0.0.7 alpha ===
 * Removed taxes. Added Save/Load & Skin Shop (Gems: 10k Gold = 1 Gem, +1 every 3m, +Achievements).
 
 === v0.0.6 alpha [БОЛЬШОЕ ОБНОВЛЕНИЕ] ===

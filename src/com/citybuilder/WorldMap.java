@@ -41,23 +41,20 @@ public class WorldMap {
         for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) {
             Building b = tiles[x][y].building; if (b == null || !b.isBuilt()) continue;
             all.add(b); if (b.onFire) { fires++; continue; }
-            int add = b.level - 1;
+            double rate4 = 4.0 + (b.level - 1);
             switch (b.type) {
-                case TOWN_HALL -> { g += 4.5 + add; popCap += 15 * b.level; }
+                case TOWN_HALL -> { g += 4.5 + (b.level - 1); popCap += 15 * b.level; }
                 case HUT -> popCap += 12 * b.level;
                 case TAVERN, PARK -> happy += 6 * b.level;
                 case CLINIC, HOSPITAL -> { happy += 8 * b.level; popCap += 10 * b.level; }
-                case FIRE_STATION, RESCUE_SERVICE -> fireP += 15 * b.level;
                 case POLICE_STATION -> happy += 8 * b.level;
-                case SAWMILL -> w += (4.0 + (b.level - 1));
-                case MINE -> s += (4.0 + (b.level - 1));
-                case FARM -> f += (4.0 + (b.level - 1));
-                case WINDMILL -> f += (4.0 + (b.level - 1));
-                case MARKET -> { f += 4.0 + add; happy += 4; }
-                case OIL_PUMP -> o += (4.0 + (b.level - 1));
-                case OIL_RIG -> o += (4.0 + (b.level - 1));
-                case GOLD_MINE -> g += 9.0 + add;
-                case FACTORY -> { if (res.oil >= 1.0) { g += 14.0 + add; o -= 1.0; } }
+                case SAWMILL -> w += rate4;
+                case MINE -> s += rate4;
+                case FARM, WINDMILL -> f += rate4;
+                case MARKET -> { f += 3.5 + (b.level - 1); happy += 4; }
+                case OIL_PUMP, OIL_RIG -> o += rate4;
+                case GOLD_MINE -> g += 9.0 + (b.level - 1);
+                case FACTORY -> { if (res.oil >= 1.0) { g += 15.0 + (b.level - 1); o -= 1.0; } }
                 case POWER_PLANT -> mult += 0.12 * b.level;
                 case WAREHOUSE -> cap += 600 * b.level;
                 case FOUNDER_STATUE -> mult += 0.25;
@@ -74,7 +71,25 @@ public class WorldMap {
         gemTimer += dt; if (gemTimer >= 45.0) { gemTimer -= 45.0; res.gems++; lastEventMessage = Lang.t("+1 Изумруд!", "+1 Gem!"); }
         dayTimer += dt; if (dayTimer >= 1.5) { dayTimer -= 1.5; if (++day > 30) { day = 1; if (++month > 12) { month = 1; year++; }
             if (all.size() > 1 && Math.random() < 0.6) { Building t = all.get(new Random().nextInt(all.size())); if (t.type != BuildingType.TOWN_HALL && t.type != BuildingType.FIRE_STATION) { t.onFire = true; t.fireProgress = 15; } } } }
-        for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) { Building b = tiles[x][y].building; if (b != null && b.onFire) { if (fireP > 0) { b.fireProgress -= fireP * dt; if (b.fireProgress <= 0) { b.onFire = false; achievements.unlock("FIRE_SAFE", this); } } else { b.fireProgress += 3.5 * dt; if (b.fireProgress >= 100) tiles[x][y].building = null; } } }
+        for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) {
+            Building b = tiles[x][y].building;
+            if (b != null && b.onFire) {
+                int coveringFire = 0;
+                for (Building fs : all) {
+                    if (!fs.onFire && (fs.type == BuildingType.FIRE_STATION || fs.type == BuildingType.RESCUE_SERVICE)) {
+                        double rad = 4.0 + fs.level;
+                        if (Math.hypot(fs.gx - b.gx, fs.gy - b.gy) <= rad) coveringFire++;
+                    }
+                }
+                if (coveringFire > 0) {
+                    b.fireProgress -= (100.0 / (4.0 / coveringFire)) * dt;
+                    if (b.fireProgress <= 0) { b.onFire = false; b.fireProgress = 0; achievements.unlock("FIRE_SAFE", this); }
+                } else {
+                    b.fireProgress += 4.0 * dt;
+                    if (b.fireProgress >= 100) tiles[x][y].building = null;
+                }
+            }
+        }
         if (res.population >= 100) achievements.unlock("POP_100", this);
         if (res.population >= 500) achievements.unlock("POP_500", this);
         if (res.gold >= 5000) achievements.unlock("GOLD_5K", this);

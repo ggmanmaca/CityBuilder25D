@@ -158,7 +158,18 @@ public class GamePanel extends JPanel {
         int w = g2.getFontMetrics().stringWidth(txt) + 12, x = (int)p.x - w/2;
         g2.setColor(new Color(18,22,30,215)); g2.fillRoundRect(x, y-18, w, 18, 8, 8);
         g2.setColor(Color.WHITE); g2.drawString(txt, x+6, y-5);
-            ResourceManager r = world.res;
+                    Tile hov = hoveredTile != null ? hoveredTile : selectedTile;
+        if (hov != null && hov.building != null) {
+            BuildingType bt = hov.building.type;
+            if (bt == BuildingType.FIRE_STATION || bt == BuildingType.RESCUE_SERVICE || bt == BuildingType.POLICE_STATION || bt == BuildingType.CLINIC || bt == BuildingType.HOSPITAL) {
+                double rad = 4.0 + hov.building.level;
+                Point cPt = new Point((int)(getWidth()/2 + camX + (hov.gx - hov.gy) * 36 * zoom), (int)(getHeight()/2 + camY + (hov.gx + hov.gy) * 18 * zoom + 18 * zoom));
+                int rx = (int)(rad * 36 * zoom), ry = (int)(rad * 18 * zoom);
+                g2.setColor(new Color(80, 190, 255, 55)); g2.fillOval(cPt.x - rx, cPt.y - ry, rx * 2, ry * 2);
+                g2.setColor(new Color(80, 190, 255, 190)); g2.drawOval(cPt.x - rx, cPt.y - ry, rx * 2, ry * 2);
+            }
+        }
+        ResourceManager r = world.res;
         int gSec = Math.max(0, 45 - (int)world.gemTimer);
         String s1 = Lang.isEn
             ? String.format("Gold: %.0f (+%.1f/s) | Wood: %.0f (+%.1f/s) | Stone: %.0f (+%.1f/s) | Food: %.0f (%+.1f/s) | Oil: %.0f (%+.1f/s) | Pop: %d/%d | Left: %d | Gems: %d (%ds)", r.gold, r.goldRate, r.wood, r.woodRate, r.stone, r.stoneRate, r.food, r.foodRate, r.oil, r.oilRate, r.population, r.maxPopulation, world.departedCitizens, r.gems, gSec)
