@@ -41,7 +41,7 @@ public class WorldMap {
         for (int x=0; x<SIZE; x++) for (int y=0; y<SIZE; y++) {
             Building b = tiles[x][y].building; if (b == null || !b.isBuilt()) continue;
             all.add(b); if (b.onFire) { fires++; continue; }
-            double rate4 = 4.0 + (b.level - 1) * 4.0;
+            double rate4 = 1.0 + (b.level - 1);
             switch (b.type) {
                 case TOWN_HALL -> { g += 4.5 + (b.level - 1) * 4.0; popCap += 15 * b.level; }
                 case HUT -> popCap += 12 * b.level;
