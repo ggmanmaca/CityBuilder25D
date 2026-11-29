@@ -43,7 +43,7 @@ public class WorldMap {
             all.add(b); if (b.onFire) { fires++; continue; }
             double rate4 = 4.0 + (b.level - 1) * 4.0;
             switch (b.type) {
-                case TOWN_HALL -> { g += 4.5 + (b.level - 1); popCap += 15 * b.level; }
+                case TOWN_HALL -> { g += 4.5 + (b.level - 1) * 4.0; popCap += 15 * b.level; }
                 case HUT -> popCap += 12 * b.level;
                 case TAVERN, PARK -> happy += 6 * b.level;
                 case CLINIC, HOSPITAL -> { happy += 8 * b.level; popCap += 10 * b.level; }
@@ -51,10 +51,10 @@ public class WorldMap {
                 case SAWMILL -> w += rate4;
                 case MINE -> s += rate4;
                 case FARM, WINDMILL -> f += rate4;
-                case MARKET -> { f += 3.5 + (b.level - 1); happy += 4; }
+                case MARKET -> { f += 3.5 + (b.level - 1) * 4.0; happy += 4; }
                 case OIL_PUMP, OIL_RIG -> o += rate4;
-                case GOLD_MINE -> g += 9.0 + (b.level - 1);
-                case FACTORY -> { if (res.oil >= 1.0) { g += 15.0 + (b.level - 1); o -= 1.0; } }
+                case GOLD_MINE -> g += 9.0 + (b.level - 1) * 4.0;
+                case FACTORY -> { if (res.oil >= 1.0) { g += 15.0 + (b.level - 1) * 4.0; o -= 1.0; } }
                 case POWER_PLANT -> mult += 0.12 * b.level;
                 case WAREHOUSE -> cap += 600 * b.level;
                 case FOUNDER_STATUE -> mult += 0.25;
